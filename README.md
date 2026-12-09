@@ -70,7 +70,13 @@ src/styles/style.css  Styles
 public/assets/        images/ and audio/, copied as-is to dist/assets/
 ```
 
-- Tooling (Vite, tests, CI, deployment) is being added on the `chore/modernize-foundations` branch. These instructions will be updated when it lands.
+## Documentation
+
+- [Architecture](docs/architecture.md): layout, build, hosting and delivery.
+- [Infrastructure](docs/infrastructure.md): what Terraform creates, CSP, bootstrap and first apply.
+- [Decisions](docs/decisions.md): open points decided, GitHub Pages cutover checklist.
+- [Owner manual steps](docs/owner-manual-steps.md): what has to be done by hand in AWS and GitHub.
+- Pushes to `main` deploy to AWS through `.github/workflows/deploy.yml` once the owner steps are done. The GitHub Pages link above stays live until the cutover.
 
 ## License
 
