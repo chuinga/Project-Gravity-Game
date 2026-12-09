@@ -5,24 +5,24 @@
 [Play the Game!](https://chuinga.github.io/Project-Gravity-Game/)
 
 ## Description
-Gravity is a game where players jump over obstacles to gain score and try to catch snacks to gain lives and also score. The game ends when the lives are over or when is reached a score of 100 points. 
 
+Gravity is a game where players jump over obstacles to gain score and try to catch snacks to gain lives and also score. The game ends when the lives are over or when is reached a score of 100 points.
 
 ## MVP
+
 - Biker gains speed by clicking 'right' or 'KeyD' and slows by clicking 'left' or 'KeyA'
-- Biker jumps over obstacles by clicking 'up' or 'KeyW' 
+- Biker jumps over obstacles by clicking 'up' or 'KeyW'
 - Obstacles appear in the screen randomly, if the rider hits them, he loses a life if not he scores 10 points
 - Bonus items also appear in the screen randomly, if the rider catch them he gets 5 points
 - The type of bonus items can be selected by clicking 'KeyS' for snacks or 'KeyB' for bottles
 - Player wins the game if he reaches 100 points
 - Player loses the game if he loses all the lives
 
-
 ## Backlog
-- Adapt the game to touch screen devices like smartphone or tablet
-- Change physics of character's jump 
-- Add other sounds
 
+- Adapt the game to touch screen devices like smartphone or tablet
+- Change physics of character's jump
+- Add other sounds
 
 # Technologies Used
 
@@ -32,12 +32,11 @@ Gravity is a game where players jump over obstacles to gain score and try to cat
 - DOM Manipulation
 - JS Classes
 
+## States
 
-## States 
 - Start Screen
 - Game Screen
 - Game Over Screen
-
 
 ## Links
 
@@ -45,7 +44,9 @@ Gravity is a game where players jump over obstacles to gain score and try to cat
 - [Slides Link](https://docs.google.com/presentation/d/1wqe0oGNTVt-6006TZBZAQGr6AGmzgcvcn8o0QqIYHKw/edit#slide=id.g2a3d1be3d81_0_106)
 - [Github repository Link](https://github.com/chuinga/Project-Gravity-Game)
 - [Deployment Link](https://chuinga.github.io/Project-Gravity-Game/)
+
 ## Development
+
 - Requires Node 22+ (see `.nvmrc`).
 - `npm install` to install dependencies.
 - `npm run dev` starts the Vite dev server.
@@ -54,6 +55,7 @@ Gravity is a game where players jump over obstacles to gain score and try to cat
 - `npm run lint`, `npm run format:check` and `npm test` run the quality checks.
 
 ### Project layout
+
 ```
 index.html            Vite entry (loads /src/main.js)
 src/main.js           Entry: wires Start/Restart buttons and keyboard
@@ -63,6 +65,9 @@ src/input/keyboard.js Keyboard controls
 src/styles/style.css  Styles
 public/assets/        images/ and audio/, copied as-is to dist/assets/
 ```
+
 - Tooling (Vite, tests, CI, deployment) is being added on the `chore/modernize-foundations` branch. These instructions will be updated when it lands.
+
 ## License
+
 - TODO: no license has been chosen yet. Until one is added, all rights are reserved by the author.

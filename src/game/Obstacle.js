@@ -1,39 +1,39 @@
 import { OBSTACLE_IMAGES } from '../config.js';
 
 export class Obstacle {
-    constructor(gameScreen) {
-        this.gameScreen = gameScreen;
-        this.left = 1200;
-        this.top = 758;
-        this.height = 60;
-        this.width = 88;
+  constructor(gameScreen) {
+    this.gameScreen = gameScreen;
+    this.left = 1200;
+    this.top = 758;
+    this.height = 60;
+    this.width = 88;
 
-        // obstacles random image display
-        const imageDb = OBSTACLE_IMAGES        
-        function showImage() {
-            let a = Math.floor(Math.random() * imageDb.length);
-            return imageDb[a];
-        }
-
-        this.element = document.createElement('img');
-        this.element.src = showImage();
-        this.element.style.position = 'absolute';
-
-        this.element.style.height = `${this.height}px`;
-        this.element.style.width = `${this.width}px`;
-        
-        this.element.style.left = `${this.left}px`;
-        this.element.style.top = `${this.top}px`;
-        
-        this.gameScreen.appendChild(this.element);
+    // obstacles random image display
+    const imageDb = OBSTACLE_IMAGES;
+    function showImage() {
+      let a = Math.floor(Math.random() * imageDb.length);
+      return imageDb[a];
     }
 
-    move()  {
-        this.left -= 3;
-        this.updatePosition();
-    }
+    this.element = document.createElement('img');
+    this.element.src = showImage();
+    this.element.style.position = 'absolute';
 
-    updatePosition() {
-        this.element.style.left = `${this.left}px`;
-    }
+    this.element.style.height = `${this.height}px`;
+    this.element.style.width = `${this.width}px`;
+
+    this.element.style.left = `${this.left}px`;
+    this.element.style.top = `${this.top}px`;
+
+    this.gameScreen.appendChild(this.element);
+  }
+
+  move() {
+    this.left -= 3;
+    this.updatePosition();
+  }
+
+  updatePosition() {
+    this.element.style.left = `${this.left}px`;
+  }
 }
