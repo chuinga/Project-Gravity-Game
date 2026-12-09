@@ -1,6 +1,7 @@
 import { Rider } from './Rider.js';
 import { Obstacle } from './Obstacle.js';
 import { Bonus } from './Bonus.js';
+import { applyObstacleHit, applyObstaclePassed, applyBonusCaught } from './logic.js';
 import { SNACK_IMAGES, BOTTLE_IMAGES, SOUNDS } from '../config.js';
 
 export class Game {
@@ -43,6 +44,20 @@ export class Game {
     }
   }
 
+  // Applies a pure state transition from logic.js to the score/lives bookkeeping.
+  update(transition) {
+    const { score, lives, isGameOver, outcome } = transition({
+      score: this.score,
+      lives: this.lives,
+      isGameOver: this.isGameOver,
+      outcome: this.outcome,
+    });
+    this.score = score;
+    this.lives = lives;
+    this.isGameOver = isGameOver;
+    this.outcome = outcome;
+  }
+
   start() {
     this.startScreen.style.display = 'none';
     this.gameScreen.style.display = 'block';
@@ -69,22 +84,14 @@ export class Game {
       if (currentObstacle.left > -100) {
         if (this.rider.didCollide(currentObstacle)) {
           currentObstacle.element.remove();
-          this.lives -= 1;
+          this.update(applyObstacleHit);
           this.ouchSound.play();
-          if (this.lives <= 0) {
-            this.isGameOver = true;
-            this.outcome = 'Lose!';
-          }
         } else {
           nextObstacles.push(currentObstacle);
         }
       } else {
         currentObstacle.element.remove();
-        this.score += 10;
-        if (this.score >= 100) {
-          this.isGameOver = true;
-          this.outcome = 'Win!';
-        }
+        this.update(applyObstaclePassed);
       }
     });
     // random selection of obstacles
@@ -105,12 +112,7 @@ export class Game {
         if (this.rider.didCollide(currentBonus)) {
           currentBonus.element.remove();
           this.yummySound.play();
-          this.lives += 1;
-          this.score += 5;
-          if (this.score >= 100) {
-            this.isGameOver = true;
-            this.outcome = 'Win!';
-          }
+          this.update(applyBonusCaught);
         } else {
           nextBonus.push(currentBonus);
         }

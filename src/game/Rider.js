@@ -1,4 +1,5 @@
 import { RIDER_IMAGE } from '../config.js';
+import { moveRider, rectsOverlap } from './logic.js';
 
 export class Rider {
   constructor(gameScreen) {
@@ -25,32 +26,9 @@ export class Rider {
   }
 
   move() {
-    // x axis movement
-    // max left position
-    if (this.left >= 30) {
-      this.left += this.directionX;
-    } else {
-      this.left = 30;
-    }
-    // max right position
-    if (this.left <= 870 - this.width) {
-      this.left += this.directionX;
-    } else {
-      this.left = 870 - this.width;
-    }
-    // y axis movement
-    // max top position
-    if (this.top <= 690) {
-      this.top += this.directionY;
-    } else {
-      this.top = 690;
-    }
-    // max bottom position
-    if (this.top >= 690 - this.height) {
-      this.top += this.directionY;
-    } else {
-      this.top = 690 - this.height;
-    }
+    const { left, top } = moveRider(this);
+    this.left = left;
+    this.top = top;
     this.updatePosition();
   }
 
@@ -63,15 +41,6 @@ export class Rider {
     const riderRect = this.element.getBoundingClientRect();
     const bonusRect = bonus.element.getBoundingClientRect();
 
-    if (
-      riderRect.left < bonusRect.right &&
-      riderRect.right > bonusRect.left &&
-      riderRect.top < bonusRect.bottom &&
-      riderRect.bottom > bonusRect.top
-    ) {
-      return true;
-    } else {
-      return false;
-    }
+    return rectsOverlap(riderRect, bonusRect);
   }
 }
