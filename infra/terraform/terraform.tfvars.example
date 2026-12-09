@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars (git-ignored) and adjust.
+aws_region         = "us-east-1"
+project_name       = "gravity-game"
+github_owner       = "your-github-user-or-org"
+github_repo        = "Project-Gravity-Game"
+github_environment = "prod"
+
+# Set to false and provide the ARN if the account already has a GitHub OIDC provider.
+create_github_oidc_provider = true
+# github_oidc_provider_arn  = "arn:aws:iam::<account-id>:oidc-provider/token.actions.githubusercontent.com"
