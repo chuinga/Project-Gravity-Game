@@ -1,4 +1,4 @@
-![logo_gravity](images/game-logo.png)
+![logo_gravity](public/assets/images/game-logo.png)
 
 # GRAVITY
 
@@ -46,7 +46,23 @@ Gravity is a game where players jump over obstacles to gain score and try to cat
 - [Github repository Link](https://github.com/chuinga/Project-Gravity-Game)
 - [Deployment Link](https://chuinga.github.io/Project-Gravity-Game/)
 ## Development
-- The game is currently plain static HTML/CSS/JS with no build step. Open `index.html` in a browser (or serve the folder with any static server) to play.
+- Requires Node 22+ (see `.nvmrc`).
+- `npm install` to install dependencies.
+- `npm run dev` starts the Vite dev server.
+- `npm run build` writes the static site to `dist/` (relative base, so it works from any path or a CloudFront root).
+- `npm run preview` serves the built `dist/` locally.
+- `npm run lint`, `npm run format:check` and `npm test` run the quality checks.
+
+### Project layout
+```
+index.html            Vite entry (loads /src/main.js)
+src/main.js           Entry: wires Start/Restart buttons and keyboard
+src/config.js         Asset manifests and URL helper
+src/game/             Game, Rider, Obstacle, Bonus classes (ES modules)
+src/input/keyboard.js Keyboard controls
+src/styles/style.css  Styles
+public/assets/        images/ and audio/, copied as-is to dist/assets/
+```
 - Tooling (Vite, tests, CI, deployment) is being added on the `chore/modernize-foundations` branch. These instructions will be updated when it lands.
 ## License
 - TODO: no license has been chosen yet. Until one is added, all rights are reserved by the author.
