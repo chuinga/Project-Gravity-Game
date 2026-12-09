@@ -1,0 +1,74 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+# Serialise deploys; never cancel one that is already uploading.
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+jobs:
+  deploy:
+    name: Build and deploy to AWS
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: prod
+    permissions:
+      id-token: write # OIDC token for AWS role assumption
+      contents: read
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
+      CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      # Upload order: everything index.html points to first, index.html last,
+      # so visitors never get an index.html that references missing files.
+      - name: Sync hashed bundles (immutable)
+        run: |
+          aws s3 sync dist/assets "s3://${S3_BUCKET}/assets" \
+            --exclude "images/*" --exclude "audio/*" \
+            --cache-control "public,max-age=31536000,immutable" \
+            --delete
+      - name: Sync unhashed images and audio (1 day)
+        run: |
+          for dir in images audio; do
+            aws s3 sync "dist/assets/${dir}" "s3://${S3_BUCKET}/assets/${dir}" \
+              --cache-control "public,max-age=86400" \
+              --delete
+          done
+      - name: Sync other root files (revalidate)
+        run: |
+          aws s3 sync dist "s3://${S3_BUCKET}" \
+            --exclude "assets/*" --exclude "index.html" \
+            --cache-control "no-cache" \
+            --delete
+      - name: Upload index.html last (no-cache)
+        run: |
+          aws s3 cp dist/index.html "s3://${S3_BUCKET}/index.html" \
+            --cache-control "no-cache" \
+            --content-type "text/html; charset=utf-8"
+      # Hashed bundles and media need no invalidation. "/" and "/index.html" are
+      # separate cache keys, so both are listed.
+      - name: Invalidate CloudFront entry point
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${CLOUDFRONT_DISTRIBUTION_ID}" \
+            --paths "/" "/index.html"
