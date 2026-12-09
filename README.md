@@ -1,4 +1,4 @@
-![logo_gravity](/images/game-logo.png)
+![logo_gravity](images/game-logo.png)
 
 # GRAVITY
 
@@ -45,3 +45,8 @@ Gravity is a game where players jump over obstacles to gain score and try to cat
 - [Slides Link](https://docs.google.com/presentation/d/1wqe0oGNTVt-6006TZBZAQGr6AGmzgcvcn8o0QqIYHKw/edit#slide=id.g2a3d1be3d81_0_106)
 - [Github repository Link](https://github.com/chuinga/Project-Gravity-Game)
 - [Deployment Link](https://chuinga.github.io/Project-Gravity-Game/)
+## Development
+- The game is currently plain static HTML/CSS/JS with no build step. Open `index.html` in a browser (or serve the folder with any static server) to play.
+- Tooling (Vite, tests, CI, deployment) is being added on the `chore/modernize-foundations` branch. These instructions will be updated when it lands.
+## License
+- TODO: no license has been chosen yet. Until one is added, all rights are reserved by the author.
