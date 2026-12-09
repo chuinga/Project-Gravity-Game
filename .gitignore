@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.terraform/
+*.tfstate
+*.tfstate.*
+.env
+.env.*
+.DS_Store
+playwright-report/
+test-results/
+.agents/
