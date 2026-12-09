@@ -38,3 +38,11 @@ No `LICENSE` file exists, so all rights are reserved by the author. The owner pi
 - Vite is kept as the build tool.
 - Deploys authenticate with GitHub OIDC and a role limited to the `prod` environment. No access keys or secrets are stored.
 - Conventional Commits.
+
+## Small screens: scale the fixed stage
+
+The game stage keeps its fixed 900x800 coordinate system (rider, obstacles and bonuses use pixel positions). `src/layout/scale.js` computes `min(1, viewportWidth/900, viewportHeight/840)` and sets it as the `--stage-scale` CSS variable. `#game-screen` is centered in a fixed full-viewport container and scaled with `transform: scale(var(--stage-scale))`. The stage never scales up.
+
+- Gameplay rules, speeds and collision logic are unchanged. Collision uses `getBoundingClientRect()` on both elements, so both rects scale together and overlaps stay identical.
+- Rejected: making every dimension config-driven. It touches all gameplay code and risks changing behavior.
+- The intro screen uses height-based image sizes on viewports 800px high or less so it fits without scrolling.
