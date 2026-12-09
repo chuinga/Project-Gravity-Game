@@ -52,7 +52,8 @@ Gravity is a game where players jump over obstacles to gain score and try to cat
 - `npm run dev` starts the Vite dev server.
 - `npm run build` writes the static site to `dist/` (relative base, so it works from any path or a CloudFront root).
 - `npm run preview` serves the built `dist/` locally.
-- `npm run lint`, `npm run format:check` and `npm test` run the quality checks.
+- `npm run lint`, `npm run format:check` and `npm test` run the quality checks. `npm test` runs the Vitest unit tests only and needs no browser.
+- `npm run test:e2e` runs the Playwright smoke test (builds, serves `dist/` on port 4173, starts the game, asserts no page errors). Run `npx playwright install chromium` once before the first run.
 
 ### Project layout
 
@@ -61,6 +62,9 @@ index.html            Vite entry (loads /src/main.js)
 src/main.js           Entry: wires Start/Restart buttons and keyboard
 src/config.js         Asset manifests and URL helper
 src/game/             Game, Rider, Obstacle, Bonus classes (ES modules)
+src/game/logic.js     Pure logic (collision, rider movement, score/lives), unit tested
+tests/unit/           Vitest unit tests
+tests/e2e/            Playwright smoke test
 src/input/keyboard.js Keyboard controls
 src/styles/style.css  Styles
 public/assets/        images/ and audio/, copied as-is to dist/assets/
