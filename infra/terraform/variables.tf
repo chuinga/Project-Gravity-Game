@@ -54,3 +54,25 @@ variable "price_class" {
   type        = string
   default     = "PriceClass_100"
 }
+
+variable "domain_name" {
+  description = "Optional custom hostname for the site, for example gravity.mfpmartins.dev. DNS is managed outside Terraform (Porkbun). Null keeps the default *.cloudfront.net domain."
+  type        = string
+  default     = null
+  validation {
+    condition     = var.domain_name == null ? true : can(regex("^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$", var.domain_name))
+    error_message = "domain_name must be a lowercase hostname such as gravity.mfpmartins.dev."
+  }
+}
+
+variable "acm_certificate_domain" {
+  description = "Domain of the existing ISSUED ACM certificate (us-east-1) to reuse when domain_name is set. A wildcard certificate for *.mfpmartins.dev is found by its primary domain, mfpmartins.dev. Ignored when acm_certificate_arn is set."
+  type        = string
+  default     = "mfpmartins.dev"
+}
+
+variable "acm_certificate_arn" {
+  description = "Optional ARN of an ISSUED us-east-1 ACM certificate covering domain_name. Skips the lookup by acm_certificate_domain."
+  type        = string
+  default     = null
+}

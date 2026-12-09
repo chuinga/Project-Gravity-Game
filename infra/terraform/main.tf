@@ -1,9 +1,22 @@
 data "aws_caller_identity" "current" {}
 
+# Existing wildcard certificate, only looked up when a custom domain is set and
+# no explicit ARN is given. CloudFront requires the certificate in us-east-1.
+data "aws_acm_certificate" "site" {
+  count    = local.custom_domain && var.acm_certificate_arn == null ? 1 : 0
+  provider = aws.us_east_1
+
+  domain      = var.acm_certificate_domain
+  statuses    = ["ISSUED"]
+  most_recent = true
+}
+
 locals {
-  bucket_name = coalesce(var.site_bucket_name, "${var.project_name}-site-${data.aws_caller_identity.current.account_id}")
-  oidc_arn    = var.create_github_oidc_provider ? aws_iam_openid_connect_provider.github[0].arn : var.github_oidc_provider_arn
-  oidc_sub    = "repo:${var.github_owner}/${var.github_repo}:environment:${var.github_environment}"
+  bucket_name     = coalesce(var.site_bucket_name, "${var.project_name}-site-${data.aws_caller_identity.current.account_id}")
+  oidc_arn        = var.create_github_oidc_provider ? aws_iam_openid_connect_provider.github[0].arn : var.github_oidc_provider_arn
+  custom_domain   = var.domain_name != null
+  certificate_arn = local.custom_domain ? coalesce(var.acm_certificate_arn, try(data.aws_acm_certificate.site[0].arn, null)) : null
+  oidc_sub        = "repo:${var.github_owner}/${var.github_repo}:environment:${var.github_environment}"
 
   # Matches the game's actual assets: one module script and one stylesheet from
   # the same origin, images/audio from the same origin, no inline <style>/<script>.
@@ -314,11 +327,25 @@ resource "aws_cloudfront_distribution" "site" {
     }
   }
 
-  # Limitation: the default *.cloudfront.net certificate caps the minimum
-  # viewer protocol at TLSv1. A TLS 1.2 floor needs a custom domain + ACM cert,
-  # which is out of scope for now.
-  viewer_certificate {
-    cloudfront_default_certificate = true
+  aliases = local.custom_domain ? [var.domain_name] : []
+
+  # Custom domain: reuse the existing ACM certificate (SNI, TLS 1.2 minimum).
+  # Without a domain, the default *.cloudfront.net certificate is used, which
+  # caps the minimum viewer protocol at TLSv1.
+  dynamic "viewer_certificate" {
+    for_each = local.custom_domain ? [1] : []
+    content {
+      acm_certificate_arn      = local.certificate_arn
+      ssl_support_method       = "sni-only"
+      minimum_protocol_version = "TLSv1.2_2021"
+    }
+  }
+
+  dynamic "viewer_certificate" {
+    for_each = local.custom_domain ? [] : [1]
+    content {
+      cloudfront_default_certificate = true
+    }
   }
 }
 
