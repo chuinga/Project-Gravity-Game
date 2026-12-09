@@ -78,7 +78,7 @@ body {
     padding: 20px 0px;
     overflow: hidden;
     position: absolute;
-    background-image: url(../images/mountain.gif);
+    background-image: url(/assets/images/mountain.gif);
     background-size: cover;
 }
 
@@ -86,7 +86,7 @@ body {
     position: relative;    
     top: 695px;
     height: 65px;
-    background-image: url(../images/dry-grass.png);
+    background-image: url(/assets/images/dry-grass.png);
     background-size: cover;
     z-index: 1;
     animation: slide 5s linear infinite;

@@ -1,4 +1,4 @@
-class Bonus {
+export class Bonus {
     constructor(gameScreen, image) {
         this.gameScreen = gameScreen;
         this.left = 1200;

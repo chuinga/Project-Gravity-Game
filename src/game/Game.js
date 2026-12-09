@@ -1,4 +1,9 @@
-class Game {
+import { Rider } from './Rider.js';
+import { Obstacle } from './Obstacle.js';
+import { Bonus } from './Bonus.js';
+import { SNACK_IMAGES, BOTTLE_IMAGES, SOUNDS } from '../config.js';
+
+export class Game {
     constructor() {
         this.startScreen = document.getElementById('game-intro');
         this.gameScreen = document.getElementById('game-screen');
@@ -13,18 +18,18 @@ class Game {
         this.lives = 3;
         this.isGameOver = false;
         this.finalScore = 0;        
-        this.gameMusic = new Audio('sounds/game.mp3');
-        this.ouchSound = new Audio('sounds/ouch.mp3');
-        this.yummySound = new Audio('sounds/yummy.mp3');
-        this.endMusic = new Audio('sounds/end.mp3');
+        this.gameMusic = new Audio(SOUNDS.game);
+        this.ouchSound = new Audio(SOUNDS.ouch);
+        this.yummySound = new Audio(SOUNDS.yummy);
+        this.endMusic = new Audio(SOUNDS.end);
         this.gameMusic.volume = 0.2;
         this.ouchSound.volume = 0.3;
         this.yummySound.volume = 0.6;
         this.endMusic.volume = 0.1;
         this.bottle = false;
         this.outcome = 'Win!' ;   
-        this.snackDb = ['images/apple.png', 'images/avocado.png', 'images/whey.png'];      
-        this.bottleDb = ['images/beirao.png', 'images/barcavelha.png', 'images/sagres.png'];
+        this.snackDb = SNACK_IMAGES;      
+        this.bottleDb = BOTTLE_IMAGES;
     }
     
     // "easter eggs" random image display
@@ -92,7 +97,7 @@ class Game {
         }
         const randomObstacles = rndIntvObstacles(200, 400);
         if (this.animateId % randomObstacles === 2) {
-            this.obstacles.push(new Obstacles(this.gameScreen));     
+            this.obstacles.push(new Obstacle(this.gameScreen));     
         }
 
         // bonus items behaviour

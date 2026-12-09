@@ -1,4 +1,6 @@
-class Rider{
+import { RIDER_IMAGE } from '../config.js';
+
+export class Rider {
     constructor(gameScreen) {
         this.gameScreen = gameScreen;
         this.left = 30;
@@ -9,7 +11,7 @@ class Rider{
         this.directionY = 0;
 
         this.element = document.createElement('img');
-        this.element.src = 'images/biker.png';       
+        this.element.src = RIDER_IMAGE;       
         this.element.style.position = 'absolute';
 
         this.element.style.height = `${this.height}px`;
@@ -61,22 +63,7 @@ class Rider{
         this.element.style.top = `${this.top}px`;
     }
 
-    didCollide(obstacle) {
-        const riderRect = this.element.getBoundingClientRect();
-        const obstacleRect = obstacle.element.getBoundingClientRect();
-    
-        if (
-          riderRect.left < obstacleRect.right &&
-          riderRect.right > obstacleRect.left &&
-          riderRect.top < obstacleRect.bottom &&
-          riderRect.bottom > obstacleRect.top
-        ) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      didCollide(bonus) {
+    didCollide(bonus) {
         const riderRect = this.element.getBoundingClientRect();
         const bonusRect = bonus.element.getBoundingClientRect();
     
