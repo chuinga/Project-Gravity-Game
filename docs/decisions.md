@@ -17,9 +17,16 @@ The current deployment at `https://chuinga.github.io/Project-Gravity-Game/` stay
 5. Disable GitHub Pages in repository settings (Settings, Pages), or leave a notice page pointing to the new URL.
 6. Update any external references (slides, Trello, portfolio).
 
-## No custom domain
+## Custom domain: optional, one subdomain per project
 
-The site uses the default `*.cloudfront.net` domain. A custom domain (Route 53 or other DNS, ACM certificate in us-east-1) is deferred. It would also allow a TLS 1.2 minimum.
+The site can be served at `gravity.mfpmartins.dev` by setting `domain_name`. Decisions:
+
+- One subdomain per project, each with its own distribution and bucket (not paths under one domain).
+- DNS stays at Porkbun. Terraform creates no records. The owner adds one `CNAME gravity -> <cloudfront domain>`.
+- The existing ISSUED wildcard ACM certificate (`*.mfpmartins.dev`, us-east-1) is reused. No new certificate. Its DNS validation CNAME must stay in Porkbun so ACM can renew it.
+- The account's existing GitHub OIDC provider is reused (`create_github_oidc_provider = false`).
+- With a custom domain the minimum TLS version is `TLSv1.2_2021`. Without one the default certificate applies.
+- Embedding stays blocked (`frame-ancestors 'none'`) until the owner decides otherwise.
 
 ## No license chosen
 

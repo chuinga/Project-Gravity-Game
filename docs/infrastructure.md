@@ -5,7 +5,7 @@ Terraform lives in `infra/`. There is one environment, `prod`. See also `infra/R
 ## What Terraform creates (`infra/terraform`)
 
 - S3 bucket for the site: all public access blocked, `BucketOwnerEnforced`, versioning, SSE-S3, lifecycle rule (noncurrent versions expire after 30 days), bucket policy that allows `s3:GetObject` only to CloudFront for this distribution and denies non-TLS access.
-- CloudFront distribution on the default `*.cloudfront.net` domain, with an Origin Access Control, three cache policies (short, immutable, static media) and a response headers policy.
+- CloudFront distribution, on the default `*.cloudfront.net` domain or on an optional custom domain (`domain_name`, see below), with an Origin Access Control, three cache policies (short, immutable, static media) and a response headers policy.
 - IAM OIDC provider for GitHub (optional, `create_github_oidc_provider`) and the deploy role `<project_name>-github-deploy`. Its trust policy requires `aud = sts.amazonaws.com` and `sub = repo:<owner>/<repo>:environment:prod`. Its permissions are `s3:ListBucket`/`GetBucketLocation` on the bucket, `s3:PutObject`/`GetObject`/`DeleteObject` on its objects and `cloudfront:CreateInvalidation`/`GetInvalidation` on this distribution.
 
 `infra/bootstrap` creates only the remote state bucket (versioned, encrypted, private, `prevent_destroy`). State locking uses S3 native lock files (`use_lockfile`), so no DynamoDB table exists.
@@ -26,7 +26,7 @@ base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 - `connect-src 'self'` and `font-src 'self'`: the game makes no requests and uses no web fonts.
 - `frame-ancestors 'none'` and `X-Frame-Options: DENY`: the game must not be embedded.
 - If you add a CDN, analytics, web fonts or inline styles, update `local.csp` in `infra/terraform/main.tf` and apply.
-- Limitation: the default CloudFront certificate cannot enforce a TLS 1.2 minimum. That needs a custom domain and ACM certificate, which are out of scope for now.
+- TLS: with `domain_name` set, the distribution uses the existing ACM certificate with SNI and `TLSv1.2_2021` as the minimum protocol. Without `domain_name` it uses the default CloudFront certificate, which cannot enforce a TLS 1.2 minimum (limitation of the default domain).
 
 ## Bootstrap state (once, by the owner)
 
@@ -52,7 +52,17 @@ terraform plan
 terraform apply
 ```
 
-If the AWS account already has a GitHub OIDC provider, set `create_github_oidc_provider = false` and `github_oidc_provider_arn` in `terraform.tfvars`, because an account can have only one provider per URL.
+An account can have only one GitHub OIDC provider per URL. Account 058264503354 already has one, so `terraform.tfvars.example` sets `create_github_oidc_provider = false` and `github_oidc_provider_arn = "arn:aws:iam::058264503354:oidc-provider/token.actions.githubusercontent.com"`. In a fresh account, set `create_github_oidc_provider = true`.
+
+## Custom domain (optional)
+
+Set `domain_name` (for example `gravity.mfpmartins.dev`) in `terraform.tfvars`. Each project gets its own subdomain, distribution and bucket. DNS is at Porkbun, so Terraform creates no DNS records.
+
+- Certificate: Terraform reuses the existing ISSUED wildcard certificate (`*.mfpmartins.dev`, us-east-1). It looks it up with `data "aws_acm_certificate"` by `acm_certificate_domain` (default `mfpmartins.dev`). To pin a specific certificate, set `acm_certificate_arn`. No new certificate is created. The lookup runs only when `domain_name` is set and needs `acm:ListCertificates` and `acm:DescribeCertificate` for the user running Terraform.
+- Distribution: `aliases` holds the domain, with SNI and `TLSv1.2_2021`.
+- After `terraform apply`, add the Porkbun record shown by the `dns_instructions` output: `CNAME gravity -> <cloudfront_domain_name>`.
+- `site_url` returns the custom URL when a domain is set. `custom_domain_url` is the same URL, or null.
+- `frame-ancestors 'none'` and `X-Frame-Options: DENY` are unchanged. Embedding the game in another site is an open decision.
 
 ## Outputs to copy into repository variables
 
