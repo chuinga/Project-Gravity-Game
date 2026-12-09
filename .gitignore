@@ -10,3 +10,8 @@ coverage/
 playwright-report/
 test-results/
 .agents/
+# Terraform local config (examples are committed)
+*.tfvars
+!*.tfvars.example
+backend.hcl
+crash.log
