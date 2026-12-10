@@ -46,3 +46,15 @@ The game stage keeps its fixed 900x800 coordinate system (rider, obstacles and b
 - Gameplay rules, speeds and collision logic are unchanged. Collision uses `getBoundingClientRect()` on both elements, so both rects scale together and overlaps stay identical.
 - Rejected: making every dimension config-driven. It touches all gameplay code and risks changing behavior.
 - The intro screen uses height-based image sizes on viewports 800px high or less so it fits without scrolling.
+
+## Mobile support: tilt and touch controls
+
+- Code lives in `src/input/`. `tilt-math.js` holds the pure, unit-tested functions (screen-angle mapping, dead zone, smoothing, permission result, fallback choice). `touch.js` wires them to the DOM (tilt listener, jump and arrow buttons, messages). `keyboard.js` and the jump button share one jump controller, so both trigger the same jump as the up key.
+- Tilt: the rider moves left or right at the keyboard speed (digital, not proportional) so gameplay is unchanged. Portrait uses `gamma`, landscape uses `beta` (sign flipped for the other landscape), using `screen.orientation.angle`.
+- Sensitivity constants are in `src/config.js`: dead zone 8 degrees, smoothing factor 0.2 (exponential, per event), readings clamped to 45 degrees, 1500 ms without a usable event means "sensor unavailable". Chosen as a reasonable starting point for a phone held in the hand; they have not been tuned on a real device. Change them in one place.
+- iOS permission: `DeviceOrientationEvent.requestPermission()` is called synchronously in the Start button click handler. If it is denied or no sensor event arrives, the game shows a short message and on-screen left/right arrow buttons. Keyboard keeps working everywhere.
+- Touch UI (jump button, arrows, touch instructions) shows only under `@media (pointer: coarse)` and, for the buttons, only while playing. Desktop is unchanged.
+- Jump button: 72px round, 60% opacity, bottom-right, offset by `env(safe-area-inset-*)`. `touch-action: none`, pointer events tracked per pointer id (multi-touch safe), no 300ms delay or double-tap zoom. The viewport meta disables user scaling.
+- Scroll, pull-to-refresh and pinch are blocked while playing (`body.is-playing`: fixed, `overscroll-behavior: none`, `touch-action: none`, non-passive `touchmove` preventDefault). The class is removed on game over so the Restart screen behaves normally.
+- Wake Lock (`src/input/wakelock.js`) is requested on Start and re-requested when the tab becomes visible again. It does nothing where unsupported.
+- Auto-pause on orientation change: no. The game has no pause feature, and adding one changes gameplay. On rotation the stage rescales (`scale.js`) and tilt re-reads the new screen angle, so play continues. Revisit if rotating mid-run feels unfair.

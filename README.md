@@ -17,10 +17,10 @@ Gravity is a game where players jump over obstacles to gain score and try to cat
 - The type of bonus items can be selected by clicking 'KeyS' for snacks or 'KeyB' for bottles
 - Player wins the game if he reaches 100 points
 - Player loses the game if he loses all the lives
+- Mobile: tilt the phone left/right to move and tap the round button (bottom-right) to jump. Where tilt is denied or unavailable, on-screen arrows appear. Touch UI only shows on touch devices.
 
 ## Backlog
 
-- Adapt the game to touch screen devices like smartphone or tablet
 - Change physics of character's jump
 - Add other sounds
 
@@ -65,7 +65,7 @@ src/game/             Game, Rider, Obstacle, Bonus classes (ES modules)
 src/game/logic.js     Pure logic (collision, rider movement, score/lives), unit tested
 tests/unit/           Vitest unit tests
 tests/e2e/            Playwright smoke test
-src/input/keyboard.js Keyboard controls
+src/input/            Keyboard, tilt (tilt-math.js is pure), touch buttons, wake lock
 src/styles/style.css  Styles
 public/assets/        images/ and audio/, copied as-is to dist/assets/
 ```
