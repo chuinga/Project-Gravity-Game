@@ -136,6 +136,7 @@ export class Game {
 
     if (this.isGameOver) {
       this.gameScreen.style.display = 'none';
+      document.body.classList.remove('is-playing');
       this.endScreen.style.display = 'block';
       this.gameMusic.pause();
       this.endMusic.play();

@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -21,8 +24,10 @@
           <button id="start-button">Start Game</button>
           <div>
             <img src="assets/images/arrow-keys.png" alt="Arrow Keys" class="arrows-img" />
-            <p class="instructions">Use up, left and right arrows</p>
-            <p class="instructions">to overcome the obstacles!</p>
+            <p class="instructions instructions-keys">Use up, left and right arrows</p>
+            <p class="instructions instructions-keys">to overcome the obstacles!</p>
+            <p class="instructions instructions-touch">Tilt your phone left and right to move,</p>
+            <p class="instructions instructions-touch">tap the round button to jump!</p>
           </div>
         </div>
       </section>
@@ -51,6 +56,17 @@
         </div>
         <img src="assets/images/game-end.png" alt="Game-End" class="game-end-img" />
       </section>
+      <!-- touch controls: only shown on coarse-pointer devices while playing -->
+      <p id="input-message" role="status" hidden></p>
+      <div id="touch-controls">
+        <button id="left-button" class="arrow-button" type="button" aria-label="Move left">
+          &#9664;
+        </button>
+        <button id="right-button" class="arrow-button" type="button" aria-label="Move right">
+          &#9654;
+        </button>
+        <button id="jump-button" type="button" aria-label="Jump">&#9650;</button>
+      </div>
     </main>
 
     <script type="module" src="/src/main.js"></script>
