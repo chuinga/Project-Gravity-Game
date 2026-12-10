@@ -2,7 +2,7 @@
 
 # GRAVITY
 
-[Play the Game!](https://chuinga.github.io/Project-Gravity-Game/)
+[Play the Game!](https://gravity.mfpmartins.dev)
 
 ## Description
 
@@ -18,6 +18,32 @@ Gravity is a game where players jump over obstacles to gain score and try to cat
 - Player wins the game if he reaches 100 points
 - Player loses the game if he loses all the lives
 - Mobile: tilt the phone left/right to move and tap the round button (bottom-right) to jump. Where tilt is denied or unavailable, on-screen arrows appear. Touch UI only shows on touch devices.
+
+## Controls
+
+| Action              | Keyboard                | Mobile                                      |
+| ------------------- | ----------------------- | ------------------------------------------- |
+| Move right / faster | Right arrow or D        | Tilt the phone right                        |
+| Move left / slower  | Left arrow or A         | Tilt the phone left                         |
+| Jump                | Up arrow or W           | Round half-transparent button, bottom right |
+| Bonus type          | S (snacks), B (bottles) | Not available                               |
+
+## Mobile support
+
+- The game stage scales to fit any screen, in portrait and landscape.
+- Touch UI (jump button, messages) shows only on touch devices. Page scroll, pull-to-refresh and pinch zoom are blocked while playing, and the screen is kept awake where the browser supports Wake Lock.
+- Tilt needs a secure context (HTTPS, as on https://gravity.mfpmartins.dev).
+- iOS Safari: motion access needs a permission. Tap **Start Game** and choose **Allow** in the prompt. If you denied it, quit Safari fully (or Settings > Safari > Advanced > Website Data, remove the site) and reload to be asked again. Settings > Safari > Motion & Orientation Access must be on.
+- Android Chrome: tilt works without a prompt. If Chrome's site setting _Motion sensors_ is blocked, enable it under site settings.
+- If tilt is denied or no sensor data arrives, on-screen left/right arrow buttons appear.
+
+### Known limits
+
+- Tilt is on/off (dead zone 8 degrees), not proportional, so it feels like the keyboard.
+- Tested with Playwright on Chromium (Pixel 7 profile) and synthetic sensor events only. Real iOS Safari and Android devices are untested. See [Decisions](docs/decisions.md).
+- Pinch zoom is disabled on the page, which limits accessibility zoom.
+- There is no pause. Rotating the phone mid-run rescales the stage and play continues.
+- Game speed depends on the display refresh rate (known bug, not yet fixed).
 
 ## Backlog
 
@@ -43,7 +69,7 @@ Gravity is a game where players jump over obstacles to gain score and try to cat
 - [Trello Link](https://trello.com/b/CiRNtMSU/mtb-game)
 - [Slides Link](https://docs.google.com/presentation/d/1wqe0oGNTVt-6006TZBZAQGr6AGmzgcvcn8o0QqIYHKw/edit#slide=id.g2a3d1be3d81_0_106)
 - [Github repository Link](https://github.com/chuinga/Project-Gravity-Game)
-- [Deployment Link](https://chuinga.github.io/Project-Gravity-Game/)
+- [Deployment Link](https://gravity.mfpmartins.dev)
 
 ## Development
 
