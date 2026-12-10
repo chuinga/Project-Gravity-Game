@@ -8,6 +8,10 @@ src/main.js           Wires Start/Restart buttons and keyboard
 src/config.js         Asset manifests and URL helper
 src/game/             Game, Rider, Obstacle, Bonus classes (ES modules)
 src/game/logic.js     Pure logic (collision, movement, score/lives), unit tested
+src/game/loop.js      Fixed-timestep loop (60 updates/s, render per frame)
+src/game/spawner.js   Time-based random spawner (injectable RNG)
+src/game/audio.js     safePlay/createAudio (no unhandled play() rejections)
+scripts/              measure-gameplay.mjs: headless speed and spawn-rate measurements
 src/input/keyboard.js Keyboard controls
 src/styles/style.css  Styles
 public/assets/        images/ and audio/, copied as-is to dist/assets/

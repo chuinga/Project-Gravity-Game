@@ -89,6 +89,9 @@ src/main.js           Entry: wires Start/Restart buttons and keyboard
 src/config.js         Asset manifests and URL helper
 src/game/             Game, Rider, Obstacle, Bonus classes (ES modules)
 src/game/logic.js     Pure logic (collision, rider movement, score/lives), unit tested
+src/game/loop.js      Fixed-timestep loop (60 updates/s, render per frame)
+src/game/spawner.js   Time-based random spawner (injectable RNG)
+src/game/audio.js     safePlay/createAudio (no unhandled play() rejections)
 tests/unit/           Vitest unit tests
 tests/e2e/            Playwright smoke test
 src/input/            Keyboard, tilt (tilt-math.js is pure), touch buttons, wake lock

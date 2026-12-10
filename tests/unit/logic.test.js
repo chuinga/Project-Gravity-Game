@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import {
   rectsOverlap,
   moveRider,
+  stepRiderState,
+  initialState,
   applyObstacleHit,
   applyObstaclePassed,
   applyBonusCaught,
@@ -39,40 +41,85 @@ describe('moveRider', () => {
     expect(moveRider(base)).toEqual({ left: 100, top: 600 });
   });
 
-  it('applies directionX twice per frame (current behavior)', () => {
-    expect(moveRider({ ...base, directionX: 3 }).left).toBe(106);
-    expect(moveRider({ ...base, directionX: -3 }).left).toBe(94);
+  it('applies directionX once per step', () => {
+    expect(moveRider({ ...base, directionX: 6 }).left).toBe(106);
+    expect(moveRider({ ...base, directionX: -6 }).left).toBe(94);
   });
 
-  it('applies directionY twice per frame when inside the vertical range (current behavior)', () => {
-    expect(moveRider({ ...base, directionY: -7 }).top).toBe(586);
-    expect(moveRider({ ...base, directionY: 3 }).top).toBe(606);
+  it('applies directionY once per step inside the vertical range', () => {
+    expect(moveRider({ ...base, directionY: -14 }).top).toBe(586);
+    expect(moveRider({ ...base, directionY: 6 }).top).toBe(606);
   });
 
   it('clamps to the left edge of 30', () => {
-    expect(moveRider({ ...base, left: 10, directionX: -3 }).left).toBe(30 - 3);
+    expect(moveRider({ ...base, left: 32, directionX: -6 }).left).toBe(30);
     expect(moveRider({ ...base, left: 30, directionX: 0 }).left).toBe(30);
   });
 
   it('clamps to the right edge of 870 - width', () => {
-    expect(moveRider({ ...base, left: 800, directionX: 3 }).left).toBe(750);
+    expect(moveRider({ ...base, left: 748, directionX: 6 }).left).toBe(750);
   });
 
-  it('clamps the bottom to 690', () => {
-    expect(moveRider({ ...base, top: 700, directionY: 3 }).top).toBe(690 + 3);
+  it('clamps the bottom to the ground at 700', () => {
+    expect(moveRider({ ...base, top: 700, directionY: 6 }).top).toBe(700);
+    expect(moveRider({ ...base, top: 697, directionY: 6 }).top).toBe(700);
   });
 
   it('clamps the top to 690 - height', () => {
-    expect(moveRider({ ...base, top: 500, directionY: -7 }).top).toBe(690 - 128);
+    expect(moveRider({ ...base, top: 570, directionY: -14 }).top).toBe(690 - 128);
   });
 
   it('does not mutate its input', () => {
-    const input = { ...base, directionX: 3 };
+    const input = { ...base, directionX: 6 };
     moveRider(input);
-    expect(input).toEqual({ ...base, directionX: 3 });
+    expect(input).toEqual({ ...base, directionX: 6 });
   });
 });
 
+describe('stepRiderState', () => {
+  const rest = {
+    left: 30,
+    top: 700,
+    directionX: 0,
+    directionY: 6,
+    width: 120,
+    height: 128,
+    jumpSteps: 0,
+  };
+
+  it('keeps the effective speed of the original game: 360 px in 60 steps', () => {
+    let r = { ...rest, directionX: 6 };
+    for (let i = 0; i < 60; i++) r = stepRiderState(r);
+    expect(r.left - 30).toBe(360);
+  });
+
+  it('jumps to the apex at 562 and lands back on 700 after the rise ends', () => {
+    let r = { ...rest, directionY: -14, jumpSteps: 30 };
+    const tops = [];
+    for (let i = 0; i < 200 && !(i > 0 && r.top === 700); i++) {
+      r = stepRiderState(r);
+      tops.push(r.top);
+    }
+    expect(Math.min(...tops)).toBe(562);
+    expect(r.top).toBe(700);
+    expect(tops.length).toBe(53); // same airtime as the original (53 frames at 60 Hz)
+    expect(r.jumpSteps).toBe(0);
+  });
+
+  it('switches to falling exactly when the rise steps run out', () => {
+    let r = { ...rest, directionY: -14, jumpSteps: 2 };
+    r = stepRiderState(r);
+    expect(r.directionY).toBe(-14);
+    r = stepRiderState(r);
+    expect(r.directionY).toBe(6);
+  });
+});
+
+describe('initialState', () => {
+  it('returns the fresh score and lives state', () => {
+    expect(initialState()).toEqual({ score: 0, lives: 3, isGameOver: false, outcome: 'Win!' });
+  });
+});
 describe('score and lives bookkeeping', () => {
   const start = { score: 0, lives: 3, isGameOver: false, outcome: 'Win!' };
 
