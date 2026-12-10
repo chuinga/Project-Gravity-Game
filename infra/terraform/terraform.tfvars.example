@@ -1,0 +1,18 @@
+# Copy to terraform.tfvars (git-ignored) and adjust.
+aws_region         = "us-east-1"
+project_name       = "gravity-game"
+github_owner       = "chuinga"
+github_repo        = "Project-Gravity-Game"
+github_environment = "prod"
+
+# Account 058264503354 already has the GitHub OIDC provider (one per URL), so reuse it.
+# For a fresh account, set create_github_oidc_provider = true and drop the ARN.
+create_github_oidc_provider = false
+github_oidc_provider_arn    = "arn:aws:iam::058264503354:oidc-provider/token.actions.githubusercontent.com"
+
+# Optional custom domain. DNS is at Porkbun: after apply, add the CNAME from the
+# dns_instructions output. Comment out to use the default *.cloudfront.net domain.
+domain_name = "gravity.mfpmartins.dev"
+# Existing ISSUED wildcard certificate (*.mfpmartins.dev, us-east-1) is looked up by this domain.
+# acm_certificate_domain = "mfpmartins.dev"
+# acm_certificate_arn    = "arn:aws:acm:us-east-1:<account-id>:certificate/<id>"

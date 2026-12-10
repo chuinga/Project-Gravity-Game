@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.terraform/
+*.tfstate
+*.tfstate.*
+.env
+.env.*
+.DS_Store
+playwright-report/
+test-results/
+.agents/
+# Terraform local config (examples are committed)
+*.tfvars
+!*.tfvars.example
+backend.hcl
+crash.log

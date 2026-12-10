@@ -1,0 +1,3 @@
+bucket = "<state-bucket-name-output-by-infra/bootstrap>"
+key    = "gravity-game/prod/terraform.tfstate"
+region = "us-east-1"
