@@ -29,3 +29,13 @@ export const SOUNDS = {
   yummy: asset('audio/yummy.mp3'),
   end: asset('audio/end.mp3'),
 };
+
+// Mobile tilt controls (degrees). See docs/decisions.md.
+export const TILT_DEAD_ZONE_DEG = 8; // tilt inside +/- this value is ignored (no jitter)
+export const TILT_SMOOTHING = 0.2; // exponential smoothing factor per event, 0 < a <= 1 (lower = smoother)
+export const TILT_MAX_DEG = 45; // readings are clamped to +/- this value
+export const TILT_NO_SIGNAL_MS = 1500; // no usable sensor event within this time = sensor unavailable
+export const RIDER_SPEED_X = 3;
+export const JUMP_SPEED = -7;
+export const FALL_SPEED = 3;
+export const JUMP_RISE_MS = 500;
