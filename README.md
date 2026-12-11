@@ -1,4 +1,4 @@
-![logo_gravity](public/assets/images/game-logo.png)
+![logo_gravity](public/assets/images/game-logo.webp)
 
 # GRAVITY
 
@@ -96,7 +96,8 @@ tests/unit/           Vitest unit tests
 tests/e2e/            Playwright smoke test
 src/input/            Keyboard, tilt (tilt-math.js is pure), touch buttons, wake lock
 src/styles/style.css  Styles
-public/assets/        images/ and audio/, copied as-is to dist/assets/
+public/assets/        compressed images/ (WebP, WebM/MP4) and audio/ (MP3), copied as-is to dist/assets/
+assets-src/           original PNG/GIF/MP3 files; `npm run assets:compress` builds public/assets from them
 ```
 
 ## Documentation

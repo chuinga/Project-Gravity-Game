@@ -22,7 +22,7 @@ base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 - No `'unsafe-inline'` or `'unsafe-eval'`: `index.html` has one module script and one stylesheet, both same-origin, and no inline `<script>`, `<style>` or `style=""` attributes. JavaScript sets styles through the CSSOM (`element.style.x = ...`), which `style-src` does not block.
 - `img-src` allows `data:` because Vite may inline small images.
-- `media-src 'self'` covers the same-origin MP3 files loaded by `new Audio()`.
+- `media-src 'self'` covers the same-origin MP3 files loaded by `new Audio()` and the same-origin background `<video>` (WebM/MP4).
 - `connect-src 'self'` and `font-src 'self'`: the game makes no requests and uses no web fonts.
 - `frame-ancestors 'none'` and `X-Frame-Options: DENY`: the game must not be embedded.
 - If you add a CDN, analytics, web fonts or inline styles, update `local.csp` in `infra/terraform/main.tf` and apply.
