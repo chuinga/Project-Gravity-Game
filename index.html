@@ -17,13 +17,13 @@
     <main>
       <!-- game start screen -->
       <section id="game-intro">
-        <img src="assets/images/game-logo.png" alt="Game Logo" class="main-logo-img" />
+        <img src="assets/images/game-logo.webp" alt="Game Logo" class="main-logo-img" />
         <br />
         <div id="start">
-          <img src="assets/images/mtb-logo.png" alt="DH Logo" class="mtb-logo-img" />
+          <img src="assets/images/mtb-logo.webp" alt="DH Logo" class="mtb-logo-img" />
           <button id="start-button">Start Game</button>
           <div>
-            <img src="assets/images/arrow-keys.png" alt="Arrow Keys" class="arrows-img" />
+            <img src="assets/images/arrow-keys.webp" alt="Arrow Keys" class="arrows-img" />
             <p class="instructions instructions-keys">Use up, left and right arrows</p>
             <p class="instructions instructions-keys">to overcome the obstacles!</p>
             <p class="instructions instructions-touch">Tilt your phone left and right to move,</p>
@@ -35,6 +35,19 @@
       <!-- game screen -->
       <section id="game-container">
         <div id="game-screen">
+          <video
+            class="stage-background"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+            tabindex="-1"
+          >
+            <source src="assets/images/mountain.webm" type="video/webm" />
+            <source src="assets/images/mountain.mp4" type="video/mp4" />
+          </video>
           <div class="stats">
             <h2>Stats</h2>
             <p>Score: <span id="score">0</span></p>
@@ -54,7 +67,7 @@
           <button id="restart-button">Restart</button>
           <p class="finale">Final Score: <span id="finalScore">0</span></p>
         </div>
-        <img src="assets/images/game-end.png" alt="Game-End" class="game-end-img" />
+        <img src="assets/images/game-end.webp" alt="Game-End" class="game-end-img" />
       </section>
       <!-- touch controls: only shown on coarse-pointer devices while playing -->
       <p id="input-message" role="status" hidden></p>

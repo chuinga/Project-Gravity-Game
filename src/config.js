@@ -1,26 +1,26 @@
 const asset = (path) => `${import.meta.env.BASE_URL}assets/${path}`;
 
-export const RIDER_IMAGE = asset('images/biker.png');
+export const RIDER_IMAGE = asset('images/biker.webp');
 
 export const OBSTACLE_IMAGES = [
-  asset('images/rock1.png'),
-  asset('images/rock2.png'),
-  asset('images/rock3.png'),
-  asset('images/rock4.png'),
-  asset('images/rock5.png'),
-  asset('images/rock6.png'),
+  asset('images/rock1.webp'),
+  asset('images/rock2.webp'),
+  asset('images/rock3.webp'),
+  asset('images/rock4.webp'),
+  asset('images/rock5.webp'),
+  asset('images/rock6.webp'),
 ];
 
 export const SNACK_IMAGES = [
-  asset('images/apple.png'),
-  asset('images/avocado.png'),
-  asset('images/whey.png'),
+  asset('images/apple.webp'),
+  asset('images/avocado.webp'),
+  asset('images/whey.webp'),
 ];
 
 export const BOTTLE_IMAGES = [
-  asset('images/beirao.png'),
-  asset('images/barcavelha.png'),
-  asset('images/sagres.png'),
+  asset('images/beirao.webp'),
+  asset('images/barcavelha.webp'),
+  asset('images/sagres.webp'),
 ];
 
 export const SOUNDS = {
