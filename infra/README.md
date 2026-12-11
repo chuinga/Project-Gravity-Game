@@ -39,7 +39,7 @@ Outputs: `site_bucket_name`, `cloudfront_distribution_id`, `cloudfront_domain_na
 | Path | TTL | Why |
 | --- | --- | --- |
 | default (`index.html`) | 60 s (max 300 s) | Entry point references the hashed bundles, so it must refresh quickly. |
-| `assets/images/*`, `assets/audio/*` | 1 day | Copied from `public/` by Vite without hashes; names do not change with content. |
+| `assets/images/*` (WebP, WebM, MP4), `assets/audio/*` | 1 day | Copied from `public/` by Vite without hashes; names do not change with content. |
 | `assets/*` (Vite bundles) | 1 year | File names carry a content hash. |
 
 ## Content-Security-Policy
@@ -53,8 +53,8 @@ has no inline `<script>`, `<style>` or `style=""` attributes; `src/` sets styles
 | `default-src` | `'self'` | Deny anything not listed. |
 | `script-src` | `'self'` | Only the bundled module; no inline scripts or `eval`. |
 | `style-src` | `'self'` | Only the bundled CSS. No `'unsafe-inline'` needed. Revisit if inline styles are added. |
-| `img-src` | `'self' data:` | Same-origin PNG/GIF; `data:` allowed for small inlined images Vite may emit. |
-| `media-src` | `'self'` | `new Audio()` loads same-origin MP3s. |
+| `img-src` | `'self' data:` | Same-origin WebP/PNG; `data:` allowed for small inlined images Vite may emit. |
+| `media-src` | `'self'` | `new Audio()` loads same-origin MP3s; the background `<video>` loads same-origin WebM/MP4. |
 | `font-src` | `'self'` | No web fonts today. |
 | `connect-src` | `'self'` | The game makes no requests; same-origin only. |
 | `object-src` | `'none'` | No plugins. |
