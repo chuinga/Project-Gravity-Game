@@ -166,15 +166,25 @@ body {
   /* The stage keeps its fixed 900x800 coordinates and is scaled to fit (see src/layout/scale.js). */
   transform: translateX(-50%) scale(var(--stage-scale, 1));
   transform-origin: top center;
-  background-image: url(/assets/images/mountain.gif);
-  background-size: cover;
+}
+/* Looping mountain background (replaces the 5 MB mountain.gif). It fills the stage like
+   background-size: cover with the default top-left position. z-index -1 keeps it behind the stage content. */
+.stage-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+  z-index: -1;
+  pointer-events: none;
 }
 
 .dry-grass {
   position: relative;
   top: 695px;
   height: 65px;
-  background-image: url(/assets/images/dry-grass.png);
+  background-image: url(/assets/images/dry-grass.webp);
   background-size: cover;
   z-index: 1;
   animation: slide 5s linear infinite;

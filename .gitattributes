@@ -9,3 +9,5 @@
 *.mp3 binary
 *.wav binary
 *.ogg binary
+*.mp4 binary
+*.webm binary

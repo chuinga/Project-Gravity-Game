@@ -1,4 +1,4 @@
-![logo_gravity](public/assets/images/game-logo.png)
+![logo_gravity](public/assets/images/game-logo.webp)
 
 # GRAVITY
 
@@ -89,11 +89,15 @@ src/main.js           Entry: wires Start/Restart buttons and keyboard
 src/config.js         Asset manifests and URL helper
 src/game/             Game, Rider, Obstacle, Bonus classes (ES modules)
 src/game/logic.js     Pure logic (collision, rider movement, score/lives), unit tested
+src/game/loop.js      Fixed-timestep loop (60 updates/s, render per frame)
+src/game/spawner.js   Time-based random spawner (injectable RNG)
+src/game/audio.js     safePlay/createAudio (no unhandled play() rejections)
 tests/unit/           Vitest unit tests
 tests/e2e/            Playwright smoke test
 src/input/            Keyboard, tilt (tilt-math.js is pure), touch buttons, wake lock
 src/styles/style.css  Styles
-public/assets/        images/ and audio/, copied as-is to dist/assets/
+public/assets/        compressed images/ (WebP, WebM/MP4) and audio/ (MP3), copied as-is to dist/assets/
+assets-src/           original PNG/GIF/MP3 files; `npm run assets:compress` builds public/assets from them
 ```
 
 ## Documentation

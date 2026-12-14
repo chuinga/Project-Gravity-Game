@@ -3,27 +3,50 @@ import { setupKeyboard } from './input/keyboard.js';
 import { createJump, bindHoldButton, setDirection, startTilt } from './input/touch.js';
 import { keepScreenAwake } from './input/wakelock.js';
 import { setupStageScale } from './layout/scale.js';
+import { START_LIVES } from './config.js';
 window.addEventListener('load', () => {
   setupStageScale();
   const startButton = document.getElementById('start-button');
   const restartButton = document.getElementById('restart-button');
-  let game;
+  let game = null;
+  let tilt = null;
+  let releaseWakeLock = () => {};
   const getGame = () => game;
   const jump = createJump(getGame);
+
   function startGame() {
     game = new Game();
     game.start();
   }
+
   startButton.addEventListener('click', function () {
     // Permission request must be made inside this user gesture (iOS).
-    const tilt = startTilt(getGame);
+    tilt = startTilt(getGame);
+    jump.reset();
     startGame();
-    keepScreenAwake();
+    releaseWakeLock();
+    releaseWakeLock = keepScreenAwake();
     document.body.classList.add('is-playing');
-    window.__tiltStatus = tilt;
   });
+
+  // Restart resets the game in place (no page reload) and returns to the intro screen.
   restartButton.addEventListener('click', function () {
-    location.reload();
+    if (tilt) tilt.stop();
+    tilt = null;
+    releaseWakeLock();
+    releaseWakeLock = () => {};
+    if (game) game.destroy();
+    game = null;
+    jump.reset();
+    document.body.classList.remove('is-playing', 'tilt-fallback');
+    document.getElementById('game-end').style.display = '';
+    document.getElementById('game-screen').style.display = '';
+    document.getElementById('game-intro').style.display = '';
+    document.getElementById('score').innerText = '0';
+    document.getElementById('lives').innerText = String(START_LIVES);
+    document.getElementById('outcome').innerText = 'Win!';
+    document.getElementById('finalScore').innerText = '0';
+    document.getElementById('input-message').hidden = true;
   });
   setupKeyboard(getGame, jump);
   // Touch UI (only visible on coarse-pointer devices, see style.css)

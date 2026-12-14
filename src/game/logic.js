@@ -1,5 +1,12 @@
 // Pure game logic, free of DOM access so it can be unit tested.
-// These functions mirror the existing behavior exactly, quirks included.
+import {
+  FALL_SPEED,
+  GROUND_TOP,
+  RIDER_MAX_RIGHT,
+  RIDER_MIN_LEFT,
+  RIDER_MIN_TOP,
+  START_LIVES,
+} from '../config.js';
 
 export const WIN_SCORE = 100;
 
@@ -8,32 +15,32 @@ export function rectsOverlap(a, b) {
   return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 }
 
-// Returns the next { left, top } for the rider. directionX is applied once per
-// axis check, so it can be added twice per frame, as in the original code.
-export function moveRider({ left, top, directionX, directionY, width, height }) {
-  if (left >= 30) {
-    left += directionX;
-  } else {
-    left = 30;
-  }
-  if (left <= 870 - width) {
-    left += directionX;
-  } else {
-    left = 870 - width;
-  }
-  if (top <= 690) {
-    top += directionY;
-  } else {
-    top = 690;
-  }
-  if (top >= 690 - height) {
-    top += directionY;
-  } else {
-    top = 690 - height;
-  }
-  return { left, top };
+const clampRange = (value, min, max) => Math.max(min, Math.min(max, value));
+
+// Returns the next { left, top } for the rider after one step. Each direction is applied once.
+export function moveRider({ left, top, directionX, directionY, width }) {
+  return {
+    left: clampRange(left + directionX, RIDER_MIN_LEFT, RIDER_MAX_RIGHT - width),
+    top: clampRange(top + directionY, RIDER_MIN_TOP, GROUND_TOP),
+  };
 }
 
+// One full rider step: move, then count down the jump rise. When the rise ends the rider falls.
+// `jumpSteps` replaces the old setTimeout, so no timer can outlive a game.
+export function stepRiderState(rider) {
+  const { left, top } = moveRider(rider);
+  let { directionY, jumpSteps } = rider;
+  if (jumpSteps > 0) {
+    jumpSteps -= 1;
+    if (jumpSteps === 0) directionY = FALL_SPEED;
+  }
+  return { ...rider, left, top, directionY, jumpSteps };
+}
+
+// Score/lives state at the start of every game.
+export function initialState() {
+  return { score: 0, lives: START_LIVES, isGameOver: false, outcome: 'Win!' };
+}
 // Obstacle collided with the rider: lose a life, lose the game at 0 lives.
 export function applyObstacleHit(state) {
   const lives = state.lives - 1;

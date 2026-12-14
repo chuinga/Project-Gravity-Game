@@ -23,7 +23,7 @@ export default [
     },
   },
   {
-    files: ['*.config.js'],
+    files: ['*.config.js', 'scripts/**/*.mjs', 'tests/unit/**/*.js'],
     languageOptions: { globals: { ...globals.node } },
   },
   prettier,
