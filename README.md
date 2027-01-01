@@ -1,4 +1,4 @@
-![logo_gravity](public/assets/images/game-logo.png)
+![logo_gravity](public/assets/images/game-logo2.png)
 
 # GRAVITY
 

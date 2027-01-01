@@ -1,6 +1,6 @@
 const asset = (path) => `${import.meta.env.BASE_URL}assets/${path}`;
 
-export const RIDER_IMAGE = asset('images/biker.png');
+export const RIDER_IMAGE = asset('images/biker2.png');
 
 export const OBSTACLE_IMAGES = [
   asset('images/rock1.png'),
@@ -18,9 +18,9 @@ export const SNACK_IMAGES = [
 ];
 
 export const BOTTLE_IMAGES = [
-  asset('images/beirao.png'),
-  asset('images/barcavelha.png'),
-  asset('images/sagres.png'),
+  asset('images/betao.png'),
+  asset('images/barconovo.png'),
+  asset('images/sogras.png'),
 ];
 
 export const SOUNDS = {
